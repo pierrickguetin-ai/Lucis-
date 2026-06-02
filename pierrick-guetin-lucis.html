@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pierrick Guetin — Founders Associate @ Lucis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,400;0,9..144,700;1,9..144,200;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #050c10;
+    --surface: #0a1520;
+    --surface2: #0f1e2c;
+    --border: rgba(0, 200, 160, 0.12);
+    --border-strong: rgba(0, 200, 160, 0.28);
+    --teal: #00c8a0;
+    --teal-dim: rgba(0, 200, 160, 0.08);
+    --teal-mid: rgba(0, 200, 160, 0.18);
+    --text: #e8f5f1;
+    --text-muted: #7a9e95;
+    --text-dim: #3d6055;
+    --mono: 'DM Mono', monospace;
+    --serif: 'Fraunces', Georgia, serif;
+    --accent2: #1ad4a8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 200px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ── GRID LINES ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,200,160,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,200,160,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 4rem 0 2rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-tag::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 8px var(--teal);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 200;
+    line-height: 1;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .name em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .tagline {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 200;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    max-width: 520px;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .header-meta a {
+    color: var(--teal);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .header-meta a:hover { color: var(--accent2); border-color: var(--accent2); }
+
+  /* ── SECTION ── */
+  section {
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── VITALS GRID ── */
+  .vitals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .vital {
+    background: var(--surface);
+    padding: 1.5rem 1.25rem;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .vital:hover { background: var(--surface2); }
+
+  .vital-value {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+
+  .vital-unit {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    font-weight: 400;
+  }
+
+  .vital-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .vital-sub {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  /* ── BIO ── */
+  .bio-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (max-width: 640px) {
+    .bio-block { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  .bio-text {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 200;
+    line-height: 1.8;
+    color: var(--text);
+  }
+
+  .bio-text strong {
+    font-weight: 400;
+    color: var(--teal);
+  }
+
+  .health-stack {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+  }
+
+  .stack-title {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+  }
+
+  .stack-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .stack-item:last-child { border-bottom: none; }
+
+  .stack-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+
+  .stack-item-name {
+    color: var(--text);
+    flex: 1;
+  }
+
+  .stack-item-role {
+    color: var(--text-dim);
+    font-size: 11px;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border));
+    position: relative;
+  }
+
+  .timeline-item:last-child { border-bottom: none; }
+
+  .timeline-year {
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    padding-top: 2px;
+    font-style: italic;
+  }
+
+  .timeline-content {}
+
+  .timeline-role {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-role em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .timeline-company {
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .timeline-bullets li {
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .timeline-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    opacity: 0.6;
+    font-size: 10px;
+    top: 2px;
+  }
+
+  /* ── FOUNDERS SECTION ── */
+  .founder-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 2rem;
+  }
+
+  .founder-card {
+    background: var(--surface);
+    padding: 1.5rem;
+    transition: background 0.2s;
+  }
+
+  .founder-card:hover { background: var(--surface2); }
+
+  .founder-card-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 3px;
+    background: var(--teal-dim);
+    border: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-bottom: 1rem;
+    color: var(--teal);
+  }
+
+  .founder-card-title {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .founder-card-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── AI NATIVE ── */
+  .ai-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .ai-item {
+    background: var(--surface);
+    padding: 1.25rem;
+    transition: background 0.2s;
+  }
+
+  .ai-item:hover { background: var(--surface2); }
+
+  .ai-item-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .ai-item-value {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  /* ── WHY LUCIS ── */
+  .mission-block {
+    background: var(--teal-dim);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mission-block::before {
+    content: '"';
+    position: absolute;
+    top: -1rem;
+    left: 1.5rem;
+    font-family: var(--serif);
+    font-size: 8rem;
+    color: rgba(0,200,160,0.08);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .mission-text {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 200;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--text);
+    position: relative;
+    z-index: 1;
+  }
+
+  .mission-text strong {
+    font-weight: 400;
+    color: var(--teal);
+    font-style: normal;
+  }
+
+  /* ── 90 DAY PLAN ── */
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    .plan-grid { grid-template-columns: 1fr; }
+  }
+
+  .plan-block {
+    background: var(--surface);
+    padding: 1.5rem;
+  }
+
+  .plan-period {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .plan-period::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  .plan-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .plan-items li {
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .plan-items li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--text-dim);
+    font-size: 10px;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 4rem 0;
+    text-align: center;
+  }
+
+  .cta-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-headline {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 200;
+    font-style: italic;
+    color: var(--text);
+    margin-bottom: 2rem;
+    line-height: 1.2;
+  }
+
+  .cta-headline strong {
+    font-weight: 400;
+    color: var(--teal);
+    font-style: normal;
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.75rem 1.75rem;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: #030a07;
+    border: 1px solid var(--teal);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent2);
+    border-color: var(--accent2);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--teal);
+    border: 1px solid var(--border-strong);
+  }
+
+  .btn-outline:hover {
+    background: var(--teal-dim);
+    border-color: var(--teal);
+    transform: translateY(-1px);
+  }
+
+  /* ── SCORE BAR ── */
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .score-row:last-child { border-bottom: none; }
+
+  .score-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    width: 180px;
+    flex-shrink: 0;
+  }
+
+  .score-bar-track {
+    flex: 1;
+    height: 3px;
+    background: rgba(0,200,160,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .score-bar-fill {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 2px;
+    animation: growBar 1.2s ease-out both;
+  }
+
+  @keyframes growBar {
+    from { width: 0 !important; }
+  }
+
+  .score-value {
+    font-size: 11px;
+    color: var(--teal);
+    width: 32px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 0;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── FADE IN ANIMATION ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.7s ease both;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up:nth-child(1) { animation-delay: 0.05s; }
+  .fade-up:nth-child(2) { animation-delay: 0.12s; }
+  .fade-up:nth-child(3) { animation-delay: 0.19s; }
+  .fade-up:nth-child(4) { animation-delay: 0.26s; }
+  .fade-up:nth-child(5) { animation-delay: 0.33s; }
+  .fade-up:nth-child(6) { animation-delay: 0.40s; }
+
+  /* ── DIVIDER ── */
+  .teal-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--teal);
+    margin: 1.5rem 0;
+    opacity: 0.4;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 560px) {
+    .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .timeline-year { padding-top: 0; }
+    .score-label { width: 120px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="container">
+    <div class="header-tag fade-up">Candidate profile · Founders Associate @ Lucis</div>
+    <h1 class="name fade-up">Pierrick<br><em>Guetin</em></h1>
+    <p class="tagline fade-up">Operator. Investor. Force multiplier. Passionate about preventive health.</p>
+    <div class="header-meta fade-up">
+      <span>📍 Paris, France</span>
+      <a href="mailto:pierrick.guetin@gmail.com">pierrick.guetin@gmail.com</a>
+      <a href="https://www.linkedin.com/in/pierrick-guetin-90a676172/" target="_blank">LinkedIn ↗</a>
+      <span>EN · FR · ES</span>
+    </div>
+  </div>
+</header>
+
+<!-- ── VITALS ── -->
+<section>
+  <div class="container">
+    <div class="section-label">Performance vitals</div>
+    <div class="vitals-grid">
+      <div class="vital">
+        <div class="vital-value">15<span class="vital-unit">investments</span></div>
+        <div class="vital-label">Deals closed</div>
+        <div class="vital-sub">AI, Healthcare, InsurTech</div>
+      </div>
+      <div class="vital">
+        <div class="vital-value">€2B<span class="vital-unit">AUM</span></div>
+        <div class="vital-label">Fund sourced for</div>
+        <div class="vital-sub">Plug and Play Turing fund</div>
+      </div>
+      <div class="vital">
+        <div class="vital-value">€8K<span class="vital-unit">MRR</span></div>
+        <div class="vital-label">Revenue created</div>
+        <div class="vital-sub">0→ in 6 months at Ideel</div>
+      </div>
+      <div class="vital">
+        <div class="vital-value">600+</div>
+        <div class="vital-label">Deals evaluated</div>
+        <div class="vital-sub">Europe-wide sourcing</div>
+      </div>
+      <div class="vital">
+        <div class="vital-value">$150K</div>
+        <div class="vital-label">Sales generated</div>
+        <div class="vital-sub">Top performer · Cvert</div>
+      </div>
+      <div class="vital">
+        <div class="vital-value">4<span class="vital-unit">continents</span></div>
+        <div class="vital-label">Markets operated in</div>
+        <div class="vital-sub">FR · US · CA · EU</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BIO / HEALTH ── -->
+<section>
+  <div class="container">
+    <div class="section-label">Who I am</div>
+    <div class="bio-block">
+      <div class="bio-text">
+        I am a VC-trained operator with a prior <strong>Chief of Staff</strong> mandate, built to sit at the intersection of strategy, execution, and investor relations.
+        <div class="teal-divider"></div>
+        I spent two years as a VC Associate at Plug and Play, leading deal sourcing, internal AI strategy, and spearheading the firm's workflow automation stack. Before that, as CoS at Ideel, I worked directly with the CEO post-fundraise: board prep, investor reporting, B2B go-to-market from zero.
+        <div class="teal-divider"></div>
+        I am fluent in the language of founders, operators, and investors simultaneously. That is rare.
+      </div>
+
+      <div class="health-stack">
+        <div class="stack-title">My health OS</div>
+        <div class="stack-item">
+          <div class="stack-dot"></div>
+          <div class="stack-item-name">Apple Watch</div>
+          <div class="stack-item-role">HRV · sleep · strain</div>
+        </div>
+        <div class="stack-item">
+          <div class="stack-dot"></div>
+          <div class="stack-item-name">Bevel</div>
+          <div class="stack-item-role">Biomarker tracking</div>
+        </div>
+        <div class="stack-item">
+          <div class="stack-dot"></div>
+          <div class="stack-item-name">Calorie tracking</div>
+          <div class="stack-item-role">Nutrition optimisation</div>
+        </div>
+        <div class="stack-item">
+          <div class="stack-dot"></div>
+          <div class="stack-item-name">Claude integration</div>
+          <div class="stack-item-role">Adaptive training plan</div>
+        </div>
+        <div class="stack-item">
+          <div class="stack-dot"></div>
+          <div class="stack-item-name">Dynamic training</div>
+          <div class="stack-item-role">Adjusts to sleep &amp; strain data</div>
+        </div>
+
+        <div class="teal-divider" style="margin-top: 1.25rem;"></div>
+        <div style="font-size: 11px; color: var(--text-dim); font-style: italic; line-height: 1.6;">
+          I have already built, for myself, a version of what Lucis offers its members. That is not a coincidence.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILL PROFILE ── -->
+<section>
+  <div class="container">
+    <div class="section-label">Capability profile</div>
+    <div class="score-row">
+      <div class="score-label">Investor relations & comms</div>
+      <div class="score-bar-track"><div class="score-bar-fill" style="width: 95%"></div></div>
+      <div class="score-value">95</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label">Board & exec materials</div>
+      <div class="score-bar-track"><div class="score-bar-fill" style="width: 90%"></div></div>
+      <div class="score-value">90</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label">Cross-functional execution</div>
+      <div class="score-bar-track"><div class="score-bar-fill" style="width: 92%"></div></div>
+      <div class="score-value">92</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label">AI-native workflows</div>
+      <div class="score-bar-track"><div class="score-bar-fill" style="width: 96%"></div></div>
+      <div class="score-value">96</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label">GTM strategy</div>
+      <div class="score-bar-track"><div class="score-bar-fill" style="width: 85%"></div></div>
+      <div class="score-value">85</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label">International network (EU · US)</div>
+      <div class="score-bar-track"><div class="score-bar-fill" style="width: 88%"></div></div>
+      <div class="score-value">88</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label">Financial modelling & reporting</div>
+      <div class="score-bar-track"><div class="score-bar-fill" style="width: 82%"></div></div>
+      <div class="score-value">82</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE TIMELINE ── -->
+<section>
+  <div class="container">
+    <div class="section-label">Career trace</div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2024 – 2026</div>
+        <div class="timeline-content">
+          <div class="timeline-role">VC Associate — <em>Plug and Play US</em></div>
+          <div class="timeline-company">Valencia, Spain · San Francisco, US · €2B AUM</div>
+          <ul class="timeline-bullets">
+            <li>Sourced and closed 15 investments across AI, Healthcare, and InsurTech</li>
+            <li>Spearheaded the firm's internal AI strategy: Claude, n8n, workflow automation</li>
+            <li>Drafted investor materials and pitched directly to Fortune 500 C-levels</li>
+            <li>Advised portfolio founders on GTM strategy, value proposition, and C-level introductions globally</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2023</div>
+        <div class="timeline-content">
+          <div class="timeline-role">VC Analyst — <em>Supernova Invest</em></div>
+          <div class="timeline-company">Paris, FR · Top Tier French Venture · €700M AUM</div>
+          <ul class="timeline-bullets">
+            <li>Analysed 600+ investment opportunities across Europe</li>
+            <li>Led a digital health investment from sourcing to closing</li>
+            <li>Built a custom tracking system to monitor high-potential startups</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-content">
+          <div class="timeline-role">Chief of Staff — <em>Ideel</em></div>
+          <div class="timeline-company">Paris, FR · InsurTech · Post €2M fundraise</div>
+          <ul class="timeline-bullets">
+            <li>Directly supported the CEO: board prep, investor reporting, internal reporting systems</li>
+            <li>Designed the B2C to B2B pivot and go-to-market strategy from scratch</li>
+            <li>Signed 5 companies in 6 months including Ferrero — €0 to €8K MRR</li>
+            <li>Presented long-term strategy directly to the board of investors</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2020</div>
+        <div class="timeline-content">
+          <div class="timeline-role">SDR — <em>Cvert</em></div>
+          <div class="timeline-company">Montreal, CA · Scale-up</div>
+          <ul class="timeline-bullets">
+            <li>All-time top performer: $150K in sales across 350 closed orders</li>
+            <li>+150% company growth during tenure</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOUNDER RELATIONSHIPS ── -->
+<section>
+  <div class="container">
+    <div class="section-label">Value added to founders</div>
+    <p style="font-family: var(--serif); font-size: 1.05rem; font-weight: 200; color: var(--text-muted); max-width: 560px; line-height: 1.8;">
+      I have not only been on the investor side of the table. I have been a genuine partner to the founders I backed, actively contributing to their growth.
+    </p>
+
+    <div class="founder-cards">
+      <div class="founder-card">
+        <div class="founder-card-icon">✦</div>
+        <div class="founder-card-title">Value proposition sharpening</div>
+        <div class="founder-card-desc">Worked hands-on with founders to refine their narratives — for fundraising, enterprise sales, and partnership pitches.</div>
+      </div>
+      <div class="founder-card">
+        <div class="founder-card-icon">⟶</div>
+        <div class="founder-card-title">C-level introductions</div>
+        <div class="founder-card-desc">Opened doors at Fortune 500 companies and connected portfolio founders to enterprise buyers and strategic partners globally.</div>
+      </div>
+      <div class="founder-card">
+        <div class="founder-card-icon">◎</div>
+        <div class="founder-card-title">GTM strategy</div>
+        <div class="founder-card-desc">Advised on go-to-market approach across EU and US markets, drawing from direct experience building a GTM from zero at Ideel.</div>
+      </div>
+      <div class="founder-card">
+        <div class="founder-card-icon">⊕</div>
+        <div class="founder-card-title">Global opportunities</div>
+        <div class="founder-card-desc">Leveraged the Plug and Play network across 60+ countries to surface partnership and expansion opportunities for portfolio companies.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AI NATIVE ── -->
+<section>
+  <div class="container">
+    <div class="section-label">AI-native operating system</div>
+    <p style="font-family: var(--serif); font-size: 1.05rem; font-weight: 200; color: var(--text-muted); max-width: 560px; line-height: 1.8; margin-bottom: 2rem;">
+      I don't just use AI tools. I build workflows with them. At P&P I spearheaded the internal AI strategy for the entire team.
+    </p>
+    <div class="ai-grid">
+      <div class="ai-item">
+        <div class="ai-item-label">Primary</div>
+        <div class="ai-item-value">Claude (Anthropic)</div>
+      </div>
+      <div class="ai-item">
+        <div class="ai-item-label">Automation</div>
+        <div class="ai-item-value">n8n workflows</div>
+      </div>
+      <div class="ai-item">
+        <div class="ai-item-label">Productivity</div>
+        <div class="ai-item-value">Notion · Cursor · Raycast</div>
+      </div>
+      <div class="ai-item">
+        <div class="ai-item-label">CRM</div>
+        <div class="ai-item-value">Salesforce · Zoho</div>
+      </div>
+      <div class="ai-item">
+        <div class="ai-item-label">Health stack</div>
+        <div class="ai-item-value">Apple Watch + Bevel + Claude</div>
+      </div>
+      <div class="ai-item">
+        <div class="ai-item-label">Approach</div>
+        <div class="ai-item-value">Automate the low-value. Own the high-value.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY LUCIS ── -->
+<section>
+  <div class="container">
+    <div class="section-label">Why Lucis — personally</div>
+    <div class="mission-block">
+      <p class="mission-text">
+        I track my calories, my HRV, my sleep strain and my biomarkers every day. I have built a Claude integration that adapts my training plan dynamically based on my recovery data and tells me what to eat based on my health signals. I am not a casual user of preventive health tools — I am an <strong>obsessive practitioner</strong>.
+        <br><br>
+        What Lucis is building is exactly the platform I have been assembling piece by piece for myself. The idea that this could be accessible to millions of Europeans — not just biohackers with the time to stitch together ten apps — is the kind of mission that makes me want to show up at full capacity every single day.
+        <br><br>
+        I want to be the person who helps Max and Baptiste operate at the scale their ambition demands. That is the role. That is why I am here.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 90 DAY PLAN ── -->
+<section>
+  <div class="container">
+    <div class="section-label">First 90 days — what I would own</div>
+    <div class="plan-grid">
+      <div class="plan-block">
+        <div class="plan-period">Days 1 – 30</div>
+        <ul class="plan-items">
+          <li>Deep audit of all existing investor comms and CRM structure</li>
+          <li>Shadow all leadership syncs to map decision flows</li>
+          <li>Take ownership of first monthly investor update</li>
+          <li>Map UK expansion blockers and build prep tracker</li>
+          <li>Identify top 3 automation opportunities</li>
+        </ul>
+      </div>
+      <div class="plan-block">
+        <div class="plan-period">Days 31 – 60</div>
+        <ul class="plan-items">
+          <li>Run first solo leadership sync with department heads</li>
+          <li>Deliver CEO visibility dashboard v1</li>
+          <li>Begin coordinating board materials independently</li>
+          <li>First C-level introduction for Lucis from my network</li>
+          <li>Portugal/Spain expansion prep framework delivered</li>
+        </ul>
+      </div>
+      <div class="plan-block">
+        <div class="plan-period">Days 61 – 90</div>
+        <ul class="plan-items">
+          <li>Fully own investor CRM and monthly update cadence</li>
+          <li>Cross-functional project shipped end-to-end independently</li>
+          <li>UK expansion plan signed off and handed to GTM</li>
+          <li>CEO operating rhythm visibly freed up</li>
+          <li>Propose next wave of internal automation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<div class="cta-section">
+  <div class="container">
+    <div class="cta-label">Ready when you are</div>
+    <h2 class="cta-headline">Let's turn <strong>ambiguity into execution</strong><br>together.</h2>
+    <div class="cta-buttons">
+      <a href="mailto:pierrick.guetin@gmail.com" class="btn btn-primary">Get in touch ↗</a>
+      <a href="https://www.linkedin.com/in/pierrick-guetin-90a676172/" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    Built for Lucis — by Pierrick Guetin · 2026
+  </div>
+</footer>
+
+</body>
+</html>
